@@ -1,0 +1,38 @@
+#include<bits/stdc++.h>
+using namespace std;
+int func(int arr[],int l, int h)
+{
+      int p=arr[l];
+  int i=l,j=h;
+  while(i<j)
+  {
+    while(arr[i]<=p && i<=h)i++;
+    while(arr[j]>p && j>=l)j--;
+    if(i<j)
+    {
+      int temp=arr[i];
+      arr[i]=arr[j];
+      arr[j]=temp;
+    }
+  }
+   int temp=p;
+   arr[l]=arr[j];
+   arr[j]=temp;
+  return j;
+}
+void quick(int arr[],int l,int h)
+{
+    if(l<h)          //ye condition isliye lagayi hai kyuki {suppose partition 0th index hai to par-1 out of bound chala jayga}
+    {                      
+  int par=func(arr,l,h);
+  quick(arr,l,par-1);
+  quick(arr,par+1,h);
+    }
+}
+int main()
+{
+    int n=8;
+   int arr[]={4,6,2,5,7,9,1,3};
+   quick(arr,0,n-1);
+   for(int i=0;i<n;i++)cout<<arr[i]<<" ";
+}
